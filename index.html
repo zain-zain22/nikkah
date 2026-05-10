@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikah Generator - Arabic</title>
+    <style>
+        body { font-family: 'Amiri', serif; padding: 10px; text-align: center; background-color: #f0f2f5; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }
+        .form-group { margin-bottom: 15px; text-align: right; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box; text-align: right; }
+        #result { margin-top: 25px; padding: 20px; border: 2px solid #1a5e37; background: #f9fffb; font-size: 26px; font-weight: bold; color: #1a5e37; line-height: 1.8; border-radius: 10px; word-wrap: break-word; }
+        .copy-btn { margin-top: 10px; padding: 10px 20px; background: #1a5e37; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        h2 { color: #1a5e37; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>നിക്കാഹ് വചനം ജനറേറ്റർ</h2>
+
+    <div class="form-group">
+        <label>വലിയിനെ (രക്ഷിതാവ്) തിരഞ്ഞെടുക്കുക:</label>
+        <select id="wali" onchange="generate()">
+            <option value="بِنْتِي">പിതാവ് (بِنْتِي)</option>
+            <option value="بِنْتَ ابْنِي">പിതാവിന്റെ പിതാവ് (بِنْتَ ابْنِي)</option>
+            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരി (أُخْتِي الشَّقِيقَةَ)</option>
+            <option value="بِنْتَ أَخِي">സഹോദര പുത്രി (بِنْتَ أَخِي)</option>
+            <option value="عَمَّتِي">പിതാവിന്റെ സഹോദരി (عَمَّتِي - വക്കീൽ മുഖേന)</option>
+            <option value="مُوَلِّيَتِي">മറ്റുള്ളവർ/വക്കീൽ (مُوَلِّيَتِي)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>പെൺകുട്ടിയുടെ പേര്:</label>
+        <input type="text" id="girlName" placeholder="ഉദാ: فَاطِمَةَ" value="فَاطِمَةَ" oninput="generate()">
+    </div>
+
+    <div class="form-group">
+        <label>മഹർ (ഗ്രാം 1 - 100):</label>
+        <select id="mahrCount" onchange="generate()"></select>
+    </div>
+
+    <div class="form-group">
+        <label style="display: inline-block;">
+            <input type="checkbox" id="useMablaghu" onchange="generate()" style="width: auto;"> 'مَبْلَغُهُ' (മബ്‌ലഗഹു) ചേർക്കുക
+        </label>
+    </div>
+
+    <div id="result">വാചകം ഇവിടെ വരും...</div>
+    <button class="copy-btn" onclick="copyText()">Copy Text</button>
+</div>
+
+<script>
+    // ഹർക്കത്തോട് കൂടിയ അക്കങ്ങൾ (1-100)
+    const ones = ["", "وَاحِدٌ", "اثْنَانِ", "ثَلَاثَةٌ", "أَرْبَعَةٌ", "خَمْسَةٌ", "سِتَّةٌ", "سَبْعَةٌ", "ثَمَانِيَةٌ", "تِسْعَةٌ"];
+    const tens = ["", "عَشَرَةٌ", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
+    
+    const ones_jar = ["", "وَاحِدٍ", "اثْنَيْنِ", "ثَلَاثَةِ", "أَرْبَعَةِ", "خَمْسَةِ", "سِتَّةِ", "سَبْعَةِ", "ثَمَانِيَةِ", "تِسْعَةِ"];
+    const tens_jar = ["", "عَشَرَةِ", "عِشْرِينَ", "ثَلَاثِينَ", "أَرْبَعِينَ", "خَمْسِينَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
+
+    // Populate Select Box
+    const select = document.getElementById('mahrCount');
+    for (let i = 1; i <= 100; i++) {
+        let opt = document.createElement('option');
+        opt.value = i;
+        opt.text = i + " ഗ്രാം";
+        select.appendChild(opt);
+    }
+
+    function getArabicNumber(n, isMablaghu) {
+        if (n === 1) return isMablaghu ? "غِرَامٌ وَاحِدٌ" : "غِرَامٍ وَاحِدٍ";
+        if (n === 2) return isMablaghu ? "غِرَامَانِ اثْنَانِ" : "غِرَامَيْنِ اثْنَيْنِ";
+        if (n === 100) return isMablaghu ? "مِائَةُ غِرَامٍ" : "مِائَةِ غِرَامٍ";
+        
+        let unit = (n >= 3 && n <= 10) ? "جِرَاماتٍ" : "غِرَامًا";
+        
+        if (n <= 10) {
+            return (isMablaghu ? ones[n] : ones_jar[n]) + " " + unit;
+        }
+        if (n === 11) return "أَحَدَ عَشَرَ غِرَامًا";
+        if (n === 12) return isMablaghu ? "اثْنَا عَشَرَ غِرَامًا" : "اثْنَيْ عَشَرَ غِرَامًا";
+        if (n < 20) return (isMablaghu ? ones[n%10].replace('ٌ', 'َ') : ones_jar[n%10].replace('ِ', 'َ')) + " عَشَرَ غِرَامًا";
+        
+        if (n % 10 === 0) return (isMablaghu ? tens[n/10] : tens_jar[n/10]) + " غِرَامًا";
+        
+        let part1 = isMablaghu ? ones[n%10] : ones_jar[n%10];
+        let part2 = isMablaghu ? tens[Math.floor(n/10)] : tens_jar[Math.floor(n/10)];
+        return part1 + " وَ" + part2 + " غِرَامًا";
+    }
+
+    function generate() {
+        const wali = document.getElementById('wali').value;
+        const name = document.getElementById('girlName').value;
+        const count = parseInt(document.getElementById('mahrCount').value);
+        const useMab = document.getElementById('useMablaghu').checked;
+
+        let mahrText = getArabicNumber(count, useMab);
+        let prefix = useMab ? "بِمَهْرٍ مَبْلَغُهُ " : "بِمَهْرِ ";
+        
+        let finalOutput = `زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} ${prefix}${mahrText} مِنَ الذَّهَبِ.`;
+        document.getElementById('result').innerText = finalOutput;
+    }
+
+    function copyText() {
+        const text = document.getElementById('result').innerText;
+        navigator.clipboard.writeText(text);
+        alert("Text copied!");
+    }
+
+    generate();
+</script>
+
+</body>
+</html>
