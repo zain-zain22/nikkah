@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikah Generator - Arabic</title>
+    <!-- Google Font for clear Arabic Harakat -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Amiri', serif; padding: 10px; text-align: center; background-color: #f0f2f5; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }
+        .form-group { margin-bottom: 15px; text-align: right; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; direction: rtl; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box; text-align: right; font-family: 'Amiri', serif; }
+        #result { margin-top: 25px; padding: 20px; border: 2px solid #1a5e37; background: #f9fffb; font-size: 26px; font-weight: bold; color: #1a5e37; line-height: 2.2; border-radius: 10px; word-wrap: break-word; }
+        .copy-btn { margin-top: 15px; padding: 10px 25px; background: #1a5e37; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; font-family: 'Amiri', serif; }
+        .checkbox-group { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+        h2 { color: #1a5e37; margin-bottom: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>നിക്കാഹ് വചനം ജനറേറ്റർ</h2>
+
+    <div class="form-group">
+        <label>വാചകത്തിന്റെ ശൈലി (Style):</label>
+        <select id="sentenceStyle" onchange="generate()">
+            <option value="quranic">തക്വീനോട് കൂടി (أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ...)</option>
+            <option value="standard">സാധാരണ ശൈലി മാത്രം (زَوَّجْتُكَ وَأَنْكَحْتُكَ...)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>വലിയിനെ (രക്ഷിതാവ്) തിരഞ്ഞെടുക്കുക:</label>
+        <select id="wali" onchange="generate()">
+            <option value="بِنْتِي">പിതാവ് (بِنْتِي)</option>
+            <option value="بِنْتَ ابْنِي">പിതാവിന്റെ പിതാവ് (بِنْتَ ابْنِي)</option>
+            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരി (أُخْتِي الشَّقِيقَةَ)</option>
+            <option value="بِنْتَ أَخِي">സഹോദര പുത്രി (بِنْتَ أَخِي)</option>
+            <option value="عَمَّتِي">പിതാവിന്റെ സഹോദരി (عَمَّتِي - വക്കീൽ മുഖേന)</option>
+            <option value="مُوَلِّيَتِي">മറ്റുള്ളവർ/വക്കീൽ (مُوَلِّيَتِي)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>പെൺകുട്ടിയുടെ പേര്:</label>
+        <input type="text" id="girlName" placeholder="ഉദാ: فَاطِمَةَ" value="فَاطِمَةَ" oninput="generate()">
+    </div>
+
+    <div class="form-group">
+        <label>മഹറിന്റെ തരം:</label>
+        <select id="mahrType" onchange="toggleInputs(); generate();">
+            <option value="gold">സ്വർണ്ണം (جرام من الذهب)</option>
+            <option value="silver">വെള്ളി (جرام من الفضة)</option>
+            <option value="inr">ഇന്ത്യൻ രൂപ (روبية)</option>
+            <option value="mushaf">മുസ്ഹഫ് (مصحف الشريف)</option>
+            <option value="madhkoor">സദസ്സിൽ പരാമർശിക്കപ്പെട്ടത് (بِالْمَهْرِ الْمَذْكُورِ)</option>
+            <option value="custom">മറ്റുള്ളവ (കസ്റ്റം ഐറ്റം)</option>
+        </select>
+    </div>
+
+    <!-- അളവ്/സംഖ്യ നൽകാനുള്ള ബോക്സ് -->
+    <div class="form-group" id="countGroup">
+        <label id="countLabel">മഹറിന്റെ അളവ്/തുക:</label>
+        <input type="number" id="mahrCount" value="25" min="1" oninput="generate()">
+    </div>
+
+    <!-- കസ്റ്റം വസ്‌തു ടൈപ്പ് ചെയ്യാനുള്ള ബോക്സ് -->
+    <div class="form-group hidden" id="customGroup">
+        <label>മഹർ വസ്തു (അറബിയിൽ ടൈപ്പ് ചെയ്യുക):</label>
+        <input type="text" id="customMahr" placeholder="ഉദാ: هَاتِفٍ ذَكِيٍّ / خَاتَمٍ" oninput="generate()">
+    </div>
+
+    <!-- 'مَبْلَغُهُ' ഡിഫോൾട്ടായി checked ആണ് -->
+    <div class="form-group checkbox-group" id="mablaghuGroup">
+        <label for="useMablaghu" style="display:inline; margin:0;">'مَبْلَغُهُ' (മബ്‌ലഗുഹൂ) ചേർക്കുക</label>
+        <input type="checkbox" id="useMablaghu" checked onchange="generate()" style="width: auto;">
+    </div>
+
+    <div id="result">വാചകം ഇവിടെ വരും...</div>
+    <button class="copy-btn" onclick="copyText()">Copy Text</button>
+</div>
+
+<script>
+    const ones_marfoo = ["", "وَاحِدٌ", "اثْنَانِ", "ثَلَاثَةٌ", "أَرْبَعَةٌ", "خَمْسَةٌ", "سِتَّةٌ", "سَبْعَةٌ", "ثَمَانِيَةٌ", "تِسْعَةٌ"];
+    const ones_majroor = ["", "وَاحِدٍ", "اثْنَيْنِ", "ثَلَاثَةِ", "أَرْبَعَةِ", "خَمْسَةِ", "سِتَّةِ", "سَبْعَةِ", "ثَمَانِيَةِ", "تِسْعَةِ"];
+    const tens_marfoo = ["", "عَشَرَةٌ", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
+    const tens_majroor = ["", "عَشَرَةِ", "عِشْرِينَ", "ثَلَاثِينَ", "أَرْبَعِينَ", "خَمْسِينَ", "سِتِّينَ", "سَبْعِينَ", "ثَمَانِينَ", "تِسْعِينَ"];
+
+    function convertUnder100(n, isMab) {
+        if (n === 0) return "";
+        if (n <= 9) return isMab ? ones_marfoo[n] : ones_majroor[n];
+        if (n === 10) return isMab ? "عَشَرَةٌ" : "عَشَرَةِ";
+        if (n === 11) return "أَحَدَ عَشَرَ";
+        if (n === 12) return isMab ? "اثْنَا عَشَرَ" : "اثْنَيْ عَشَرَ";
+        if (n < 20) return ones_marfoo[n % 10].replace('ٌ', 'َ') + " عَشَرَ";
+        if (n % 10 === 0) return isMab ? tens_marfoo[n / 10] : tens_majroor[n / 10];
+
+        let unit = isMab ? ones_marfoo[n % 10] : ones_majroor[n % 10];
+        let ten = isMab ? tens_marfoo[Math.floor(n / 10)] : tens_majroor[Math.floor(n / 10)];
+        return unit + " وَ" + ten;
+    }
+
+    function convertNumberToArabic(n, isMab) {
+        if (n === 1) return { num: "وَاحِدٌ" };
+        if (n === 2) return { num: "اثْنَانِ" };
+
+        let result = "";
+        if (n >= 100) {
+            let h = Math.floor(n / 100);
+            let rem = n % 100;
+            if (h === 1) result = isMab ? "مِائَةٌ" : "مِائَةِ";
+            else if (h === 2) result = isMab ? "مِائَتَانِ" : "مِائَتَيْنِ";
+            else result = (isMab ? ones_marfoo[h] : ones_majroor[h]).replace('ٌ','ُ').replace('ِ','ُ') + "مِائَةٍ";
+
+            if (rem > 0) {
+                result += " وَ" + convertUnder100(rem, isMab);
+            }
+            return { num: result };
+        }
+
+        return { num: convertUnder100(n, isMab) };
+    }
+
+    function toggleInputs() {
+        const type = document.getElementById('mahrType').value;
+        const countGroup = document.getElementById('countGroup');
+        const customGroup = document.getElementById('customGroup');
+        const mablaghuGroup = document.getElementById('mablaghuGroup');
+
+        if (type === 'custom') {
+            countGroup.classList.add('hidden');
+            customGroup.classList.remove('hidden');
+            mablaghuGroup.classList.add('hidden');
+        } else if (type === 'madhkoor') {
+            countGroup.classList.add('hidden');
+            customGroup.classList.add('hidden');
+            mablaghuGroup.classList.add('hidden');
+        } else {
+            countGroup.classList.remove('hidden');
+            customGroup.classList.add('hidden');
+            mablaghuGroup.classList.remove('hidden');
+        }
+    }
+
+    function generate() {
+        const style = document.getElementById('sentenceStyle').value;
+        const wali = document.getElementById('wali').value;
+        const name = document.getElementById('girlName').value.trim();
+        const type = document.getElementById('mahrType').value;
+        const count = parseInt(document.getElementById('mahrCount').value) || 0;
+        const useMab = document.getElementById('useMablaghu').checked;
+        const customText = document.getElementById('customMahr').value.trim();
+
+        // വാചകത്തിന്റെ തുടക്കം (Start Style)
+        let mainOpening = "";
+        if (style === 'quranic') {
+            mainOpening = `أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ مِنْ إِمْسَاكٍ بِمَعْرُوفٍ أَوْ تَسْرِيحٍ بِإِحْسَانٍ، زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
+        } else {
+            mainOpening = `زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
+        }
+
+        // മദ്‌കൂർ (സദസ്സിൽ പരാമർശിക്കപ്പെട്ടത്)
+        if (type === 'madhkoor') {
+            let finalOutput = `${mainOpening}بِالْمَهْرِ الْمَذْكُورِ.`;
+            document.getElementById('result').innerText = finalOutput;
+            return;
+        }
+
+        let prefix = useMab ? "بِمَهْرٍ مَبْلَغُهُ " : "بِمَهْرِ ";
+        let mahrText = "";
+
+        if (type === 'custom') {
+            prefix = "بِمَهْرِ ";
+            mahrText = customText || ".........";
+        } else if (type === 'gold' || type === 'silver') {
+            let metal = (type === 'gold') ? "الذَّهَبِ" : "الْفِضَّةِ";
+            if (count === 1) {
+                mahrText = useMab ? `جِرَامٌ وَاحِدٌ مِنَ ${metal}` : `جِرَامٍ وَاحِدٍ مِنَ ${metal}`;
+            } else if (count === 2) {
+                mahrText = useMab ? `جِرَامَانِ اثْنَانِ مِنَ ${metal}` : `جِرَامَيْنِ اثْنَيْنِ مِنَ ${metal}`;
+            } else {
+                let parsed = convertNumberToArabic(count, useMab);
+                let lastTwo = count % 100;
+                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "جِرَامَاتٍ" : (count >= 100 && lastTwo === 0 ? "جِرَامٍ" : "جِرَامًا");
+                mahrText = `${parsed.num} ${unitText} مِنَ ${metal}`;
+            }
+        } else if (type === 'inr') {
+            if (count === 1) {
+                mahrText = useMab ? "رُوبِيَّةٌ وَاحِدَةٌ" : "رُوبِيَّةٍ وَاحِدَةٍ";
+            } else if (count === 2) {
+                mahrText = useMab ? "رُوبِيَّتَانِ اثْنَتَانِ" : "رُوبِيَّتَيْنِ اثْنَتَيْنِ";
+            } else {
+                let parsed = convertNumberToArabic(count, useMab);
+                let lastTwo = count % 100;
+                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "رُوبِيَّاتٍ" : (count >= 100 && lastTwo === 0 ? "رُوبِيَّةٍ" : "رُوبِيَّةً");
+                mahrText = `${parsed.num} ${unitText}`;
+            }
+        } else if (type === 'mushaf') {
+            prefix = "بِمَهْرِ ";
+            if (count === 1) {
+                mahrText = "مُصْحَفٍ شَرِيفٍ";
+            } else if (count === 2) {
+                mahrText = "مُصْحَفَيْنِ شَرِيفَيْنِ";
+            } else {
+                let parsed = convertNumberToArabic(count, false);
+                let lastTwo = count % 100;
+                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "مَصَاحِفَ شَرِيفَةٍ" : "مُصْحَفًا شَرِيفًا";
+                mahrText = `${parsed.num} ${unitText}`;
+            }
+        }
+
+        let finalOutput = `${mainOpening}${prefix}${mahrText}.`;
+        document.getElementById('result').innerText = finalOutput;
+    }
+
+    function copyText() {
+        const text = document.getElementById('result').innerText;
+        navigator.clipboard.writeText(text);
+        alert("കോപ്പി ചെയ്തു!");
+    }
+
+    toggleInputs();
+    generate();
+</script>
+
+</body>
+</html>
