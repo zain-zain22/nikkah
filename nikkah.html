@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>Nikah Generator - Arabic</title>
     <!-- Google Font for clear Arabic Harakat -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Amiri', serif; padding: 10px; text-align: center; background-color: #f0f2f5; }
-        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }
+        body { font-family: 'Amiri', serif; padding: 10px; text-align: center; background-color: #0b0b0b; color: #e6e6e6; }
+        .container { background: #161616; padding: 25px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.6); max-width: 700px; margin: auto; }
         .form-group { margin-bottom: 15px; text-align: right; }
-        label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; direction: rtl; }
-        select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box; text-align: right; font-family: 'Amiri', serif; }
-        #result { margin-top: 25px; padding: 20px; border: 2px solid #1a5e37; background: #f9fffb; font-size: 26px; font-weight: bold; color: #1a5e37; line-height: 2.2; border-radius: 10px; word-wrap: break-word; }
-        .copy-btn { margin-top: 15px; padding: 10px 25px; background: #1a5e37; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; font-family: 'Amiri', serif; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #cfcfcf; direction: rtl; }
+        select, input { width: 100%; padding: 10px; background: #222; color: #eee; border: 1px solid #444; border-radius: 5px; font-size: 16px; box-sizing: border-box; text-align: right; font-family: 'Amiri', serif; }
+        .hint { display: block; font-size: 14px; font-weight: normal; color: #888; margin-top: 4px; }
+        #result { margin-top: 25px; padding: 20px; border: 2px solid #2e7d4f; background: #0f1f16; font-size: 26px; font-weight: bold; color: #9be7b8; line-height: 2.2; border-radius: 10px; word-wrap: break-word; transition: filter 0.2s; }
+        #result.private { filter: blur(8px); user-select: none; cursor: pointer; }
+        .btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 15px; flex-wrap: wrap; }
+        .copy-btn, .share-btn { padding: 10px 25px; background: #2e7d4f; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; font-family: 'Amiri', serif; }
+        .share-btn { background: #1f5c3a; }
         .checkbox-group { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-        h2 { color: #1a5e37; margin-bottom: 20px; }
+        h2 { color: #9be7b8; margin-bottom: 20px; }
         .hidden { display: none; }
     </style>
 </head>
@@ -27,8 +32,8 @@
     <div class="form-group">
         <label>വാചകത്തിന്റെ ശൈലി (Style):</label>
         <select id="sentenceStyle" onchange="generate()">
-            <option value="quranic">തക്വീനോട് കൂടി (أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ...)</option>
-            <option value="standard">സാധാരണ ശൈലി മാത്രം (زَوَّجْتُكَ وَأَنْكَحْتُكَ...)</option>
+            <option value="quranic">തക്വീനോട് കൂടി (أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ...)</option>
+            <option value="standard">സാധാരണ ശൈലി മാത്രം (زَوَّجْتُكَ وَأَنْكَحْتُكَ...)</option>
         </select>
     </div>
 
@@ -37,10 +42,10 @@
         <select id="wali" onchange="generate()">
             <option value="بِنْتِي">പിതാവ് (بِنْتِي)</option>
             <option value="بِنْتَ ابْنِي">പിതാവിന്റെ പിതാവ് (بِنْتَ ابْنِي)</option>
-            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരി (أُخْتِي الشَّقِيقَةَ)</option>
+            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരി (أُخْتِي الشَّقِيقَةَ)</option>
             <option value="بِنْتَ أَخِي">സഹോദര പുത്രി (بِنْتَ أَخِي)</option>
-            <option value="عَمَّتِي">പിതാവിന്റെ സഹോദരി (عَمَّتِي - വക്കീൽ മുഖേന)</option>
-            <option value="مُوَلِّيَتِي">മറ്റുള്ളവർ/വക്കീൽ (مُوَلِّيَتِي)</option>
+            <option value="عَمَّتِي">പിതാവിന്റെ സഹോദരി (عَمَّتِي - വക്കീൽ മുഖേന)</option>
+            <option value="مُوَلِّيَتِي">മറ്റുള്ളവർ/വക്കീൽ (مُوَلِّيَتِي)</option>
         </select>
     </div>
 
@@ -53,8 +58,16 @@
         <label>മഹറിന്റെ തരം:</label>
         <select id="mahrType" onchange="toggleInputs(); generate();">
             <option value="gold">സ്വർണ്ണം (جرام من الذهب)</option>
+            <option value="pavan">പവൻ (8 ഗ്രാം വീതം)</option>
             <option value="silver">വെള്ളി (جرام من الفضة)</option>
+            <option value="diamond">ഡയമണ്ട് (قيراط من الألماس)</option>
             <option value="inr">ഇന്ത്യൻ രൂപ (روبية)</option>
+            <option value="currency">വിദേശ കറൻസി (درهم / ريال / دينار / دولار)</option>
+            <option value="bank">ബാങ്ക് നിക്ഷേപം (إيداع بنكي)</option>
+            <option value="land">ഭൂമി / പ്ലോട്ട് (قطعة أرض)</option>
+            <option value="house">വീട് (بيت)</option>
+            <option value="flat">ഫ്ലാറ്റ് (شقة)</option>
+            <option value="vehicle">വാഹനം (سيارة)</option>
             <option value="mushaf">മുസ്ഹഫ് (مصحف الشريف)</option>
             <option value="madhkoor">സദസ്സിൽ പരാമർശിക്കപ്പെട്ടത് (بِالْمَهْرِ الْمَذْكُورِ)</option>
             <option value="custom">മറ്റുള്ളവ (കസ്റ്റം ഐറ്റം)</option>
@@ -65,12 +78,33 @@
     <div class="form-group" id="countGroup">
         <label id="countLabel">മഹറിന്റെ അളവ്/തുക:</label>
         <input type="number" id="mahrCount" value="25" min="1" oninput="generate()">
+        <span class="hint">ഉദാ: 1 ലക്ഷം = 100000, 1 കോടി = 10000000</span>
+    </div>
+
+    <!-- ഡയമണ്ടിന്റെ യൂണിറ്റ് (കാരറ്റ് / ഗ്രാം) -->
+    <div class="form-group hidden" id="diamondUnitGroup">
+        <label>ഡയമണ്ട് അളവ് യൂണിറ്റ്:</label>
+        <select id="diamondUnit" onchange="generate()">
+            <option value="carat">കാരറ്റ് (قيراط)</option>
+            <option value="gram">ഗ്രാം (جرام)</option>
+        </select>
+    </div>
+
+    <!-- വിദേശ കറൻസി തിരഞ്ഞെടുക്കാൻ -->
+    <div class="form-group hidden" id="currencyGroup">
+        <label>കറൻസി:</label>
+        <select id="currencyType" onchange="generate()">
+            <option value="aed">ദിർഹം (درهم - UAE)</option>
+            <option value="sar">റിയാൽ (ريال - സൗദി)</option>
+            <option value="kwd">ദിനാർ (دينار - കുവൈത്ത്)</option>
+            <option value="usd">ഡോളർ (دولار - USD)</option>
+        </select>
     </div>
 
     <!-- കസ്റ്റം വസ്‌തു ടൈപ്പ് ചെയ്യാനുള്ള ബോക്സ് -->
     <div class="form-group hidden" id="customGroup">
         <label>മഹർ വസ്തു (അറബിയിൽ ടൈപ്പ് ചെയ്യുക):</label>
-        <input type="text" id="customMahr" placeholder="ഉദാ: هَاتِفٍ ذَكِيٍّ / خَاتَمٍ" oninput="generate()">
+        <input type="text" id="customMahr" placeholder="ഉദാ: هَاتِفٍ ذَكِيٍّ / خَاتَمٍ" oninput="generate()">
     </div>
 
     <!-- 'مَبْلَغُهُ' ഡിഫോൾട്ടായി checked ആണ് -->
@@ -79,15 +113,47 @@
         <input type="checkbox" id="useMablaghu" checked onchange="generate()" style="width: auto;">
     </div>
 
-    <div id="result">വാചകം ഇവിടെ വരും...</div>
-    <button class="copy-btn" onclick="copyText()">Copy Text</button>
+    <!-- സ്വകാര്യത: വാചകം മറച്ചുവെക്കും, ടാപ്പ് ചെയ്താൽ കാണാം -->
+    <div class="form-group checkbox-group">
+        <label for="privacyMode" style="display:inline; margin:0;">സ്വകാര്യ മോഡ് (വാചകം മറച്ചുവെക്കുക)</label>
+        <input type="checkbox" id="privacyMode" checked onchange="applyPrivacy()" style="width: auto;">
+    </div>
+
+    <div id="result" onclick="this.classList.toggle('private')">വാചകം ഇവിടെ വരും...</div>
+    <div class="btn-row">
+        <button class="copy-btn" onclick="copyText()">Copy Text</button>
+        <button class="share-btn" onclick="shareText()">Share</button>
+    </div>
 </div>
 
 <script>
-    const ones_marfoo = ["", "وَاحِدٌ", "اثْنَانِ", "ثَلَاثَةٌ", "أَرْبَعَةٌ", "خَمْسَةٌ", "سِتَّةٌ", "سَبْعَةٌ", "ثَمَانِيَةٌ", "تِسْعَةٌ"];
-    const ones_majroor = ["", "وَاحِدٍ", "اثْنَيْنِ", "ثَلَاثَةِ", "أَرْبَعَةِ", "خَمْسَةِ", "سِتَّةِ", "سَبْعَةِ", "ثَمَانِيَةِ", "تِسْعَةِ"];
-    const tens_marfoo = ["", "عَشَرَةٌ", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
-    const tens_majroor = ["", "عَشَرَةِ", "عِشْرِينَ", "ثَلَاثِينَ", "أَرْبَعِينَ", "خَمْسِينَ", "سِتِّينَ", "سَبْعِينَ", "ثَمَانِينَ", "تِسْعِينَ"];
+    const ones_marfoo = ["", "وَاحِدٌ", "اثْنَانِ", "ثَلَاثَةٌ", "أَرْبَعَةٌ", "خَمْسَةٌ", "سِتَّةٌ", "سَبْعَةٌ", "ثَمَانِيَةٌ", "تِسْعَةٌ"];
+    const ones_majroor = ["", "وَاحِدٍ", "اثْنَيْنِ", "ثَلَاثَةِ", "أَرْبَعَةِ", "خَمْسَةِ", "سِتَّةِ", "سَبْعَةِ", "ثَمَانِيَةِ", "تِسْعَةِ"];
+    const tens_marfoo = ["", "عَشَرَةٌ", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
+    const tens_majroor = ["", "عَشَرَةِ", "عِشْرِينَ", "ثَلَاثِينَ", "أَرْبَعِينَ", "خَمْسِينَ", "سِتِّينَ", "سَبْعِينَ", "ثَمَانِينَ", "تِسْعِينَ"];
+
+    // കറൻസികളുടെയും യൂണിറ്റുകളുടെയും രൂപങ്ങൾ
+    const diamondUnits = {
+        carat: { one_m: "قِيرَاطٌ وَاحِدٌ", one_g: "قِيرَاطٍ وَاحِدٍ", two_m: "قِيرَاطَانِ اثْنَانِ", two_g: "قِيرَاطَيْنِ اثْنَيْنِ", plural: "قَرَارِيطَ", acc: "قِيرَاطًا", sing_g: "قِيرَاطٍ" },
+        gram:   { one_m: "جِرَامٌ وَاحِدٌ",   one_g: "جِرَامٍ وَاحِدٍ",   two_m: "جِرَامَانِ اثْنَانِ",   two_g: "جِرَامَيْنِ اثْنَيْنِ",   plural: "جِرَامَاتٍ", acc: "جِرَامًا", sing_g: "جِرَامٍ" }
+    };
+
+    const currencyUnits = {
+        aed: { one_m: "دِرْهَمٌ وَاحِدٌ", one_g: "دِرْهَمٍ وَاحِدٍ", two_m: "دِرْهَمَانِ اثْنَانِ", two_g: "دِرْهَمَيْنِ اثْنَيْنِ", plural: "دَرَاهِمَ", acc: "دِرْهَمًا", sing_g: "دِرْهَمٍ" },
+        sar: { one_m: "رِيَالٌ وَاحِدٌ", one_g: "رِيَالٍ وَاحِدٍ", two_m: "رِيَالَانِ اثْنَانِ", two_g: "رِيَالَيْنِ اثْنَيْنِ", plural: "رِيَالَاتٍ", acc: "رِيَالًا", sing_g: "رِيَالٍ" },
+        kwd: { one_m: "دِينَارٌ وَاحِدٌ", one_g: "دِينَارٍ وَاحِدٍ", two_m: "دِينَارَانِ اثْنَانِ", two_g: "دِينَارَيْنِ اثْنَيْنِ", plural: "دَنَانِيرَ", acc: "دِينَارًا", sing_g: "دِينَارٍ" },
+        usd: { one_m: "دُولَارٌ وَاحِدٌ", one_g: "دُولَارٍ وَاحِدٍ", two_m: "دُولَارَانِ اثْنَانِ", two_g: "دُولَارَيْنِ اثْنَيْنِ", plural: "دُولَارَاتٍ", acc: "دُولَارًا", sing_g: "دُولَارٍ" }
+    };
+
+    // ഒരു വസ്തുവിന് (ഉദാ: ദിർഹം) അളവ് അനുസരിച്ചുള്ള വാചകം
+    function countedText(u, count, useMab, suffix) {
+        if (count === 1) return (useMab ? u.one_m : u.one_g) + suffix;
+        if (count === 2) return (useMab ? u.two_m : u.two_g) + suffix;
+        const parsed = bigNum(count, useMab).num;
+        const lastTwo = count % 100;
+        const unit = (lastTwo >= 3 && lastTwo <= 10) ? u.plural : (count >= 100 && lastTwo === 0 ? u.sing_g : u.acc);
+        return `${parsed} ${unit}${suffix}`;
+    }
 
     function convertUnder100(n, isMab) {
         if (n === 0) return "";
@@ -124,11 +190,49 @@
         return { num: convertUnder100(n, isMab) };
     }
 
+    // ആയിരവും ലക്ഷവും കോടിയും ഉൾപ്പെടെ വലിയ സംഖ്യകൾ (കോടി = 10 مليون)
+    function bigNum(n, isMab) {
+        if (n < 1000) return convertNumberToArabic(n, isMab);
+
+        const millions = Math.floor(n / 1000000);
+        const thousands = Math.floor((n % 1000000) / 1000);
+        const rest = n % 1000;
+        const parts = [];
+
+        if (millions > 0) parts.push(millionPart(millions, isMab));
+        if (thousands > 0) parts.push(thousandPart(thousands, isMab));
+        if (rest > 0) parts.push(convertNumberToArabic(rest, isMab).num);
+
+        return { num: parts.join(" وَ") };
+    }
+
+    function millionPart(m, isMab) {
+        if (m === 1) return isMab ? "مِلْيُونٌ" : "مِلْيُونٍ";
+        if (m === 2) return isMab ? "مِلْيُونَانِ" : "مِلْيُونَيْنِ";
+        const base = bigNum(m, isMab).num;
+        if (m <= 10) return base + " " + (isMab ? "مَلَايِينُ" : "مَلَايِينَ");
+        return base + " مِلْيُونًا";
+    }
+
+    function thousandPart(t, isMab) {
+        if (t === 1) return isMab ? "أَلْفٌ" : "أَلْفٍ";
+        if (t === 2) return isMab ? "أَلْفَانِ" : "أَلْفَيْنِ";
+        const base = bigNum(t, isMab).num;
+        if (t <= 10) return base + " " + (isMab ? "آلَافٌ" : "آلَافٍ");
+        return base + " أَلْفًا";
+    }
+
     function toggleInputs() {
         const type = document.getElementById('mahrType').value;
         const countGroup = document.getElementById('countGroup');
         const customGroup = document.getElementById('customGroup');
         const mablaghuGroup = document.getElementById('mablaghuGroup');
+        const diamondUnitGroup = document.getElementById('diamondUnitGroup');
+        const currencyGroup = document.getElementById('currencyGroup');
+        const countLabel = document.getElementById('countLabel');
+
+        // അളവ് ആവശ്യമില്ലാത്ത തരങ്ങൾ
+        const noCount = ['house', 'flat', 'vehicle'];
 
         if (type === 'custom') {
             countGroup.classList.add('hidden');
@@ -138,11 +242,23 @@
             countGroup.classList.add('hidden');
             customGroup.classList.add('hidden');
             mablaghuGroup.classList.add('hidden');
+        } else if (noCount.includes(type)) {
+            countGroup.classList.add('hidden');
+            customGroup.classList.add('hidden');
+            mablaghuGroup.classList.remove('hidden');
         } else {
             countGroup.classList.remove('hidden');
             customGroup.classList.add('hidden');
             mablaghuGroup.classList.remove('hidden');
         }
+
+        if (type === 'land') countLabel.textContent = 'ഭൂമിയുടെ വിസ്തീർണ്ണം (ചതുരശ്ര മീറ്റർ):';
+        else if (type === 'bank') countLabel.textContent = 'തുക (രൂപ):';
+        else if (type === 'pavan') countLabel.textContent = 'പവന്റെ എണ്ണം:';
+        else countLabel.textContent = 'മഹറിന്റെ അളവ്/തുക:';
+
+        diamondUnitGroup.classList.toggle('hidden', type !== 'diamond');
+        currencyGroup.classList.toggle('hidden', type !== 'currency');
     }
 
     function generate() {
@@ -157,9 +273,9 @@
         // വാചകത്തിന്റെ തുടക്കം (Start Style)
         let mainOpening = "";
         if (style === 'quranic') {
-            mainOpening = `أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ مِنْ إِمْسَاكٍ بِمَعْرُوفٍ أَوْ تَسْرِيحٍ بِإِحْسَانٍ، زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
+            mainOpening = `أُزَوِّجُكَ عَلَى مَا أَمَرَ اللَّهُ بِهِ مِنْ إِمْسَاكٍ بِمَعْرُوفٍ أَوْ تَسْرِيحٍ بِإِحْسَانٍ، زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
         } else {
-            mainOpening = `زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
+            mainOpening = `زَوَّجْتُكَ وَأَنْكَحْتُكَ ${wali} ${name} `;
         }
 
         // മദ്‌കൂർ (സദസ്സിൽ പരാമർശിക്കപ്പെട്ടത്)
@@ -176,26 +292,46 @@
             prefix = "بِمَهْرِ ";
             mahrText = customText || ".........";
         } else if (type === 'gold' || type === 'silver') {
-            let metal = (type === 'gold') ? "الذَّهَبِ" : "الْفِضَّةِ";
+            let metal = (type === 'gold') ? "الذَّهَبِ" : "الْفِضَّةِ";
             if (count === 1) {
                 mahrText = useMab ? `جِرَامٌ وَاحِدٌ مِنَ ${metal}` : `جِرَامٍ وَاحِدٍ مِنَ ${metal}`;
             } else if (count === 2) {
                 mahrText = useMab ? `جِرَامَانِ اثْنَانِ مِنَ ${metal}` : `جِرَامَيْنِ اثْنَيْنِ مِنَ ${metal}`;
             } else {
-                let parsed = convertNumberToArabic(count, useMab);
+                let parsed = bigNum(count, useMab);
                 let lastTwo = count % 100;
                 let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "جِرَامَاتٍ" : (count >= 100 && lastTwo === 0 ? "جِرَامٍ" : "جِرَامًا");
                 mahrText = `${parsed.num} ${unitText} مِنَ ${metal}`;
             }
+        } else if (type === 'pavan') {
+            // 1 പവൻ = 8 ഗ്രാം
+            mahrText = countedText(diamondUnits.gram, count * 8, useMab, " مِنَ الذَّهَبِ");
+        } else if (type === 'diamond') {
+            const unitKey = document.getElementById('diamondUnit').value;
+            const u = diamondUnits[unitKey] || diamondUnits.carat;
+            mahrText = countedText(u, count, useMab, " مِنَ الْأَلْمَاسِ");
+        } else if (type === 'currency') {
+            const cur = currencyUnits[document.getElementById('currencyType').value] || currencyUnits.aed;
+            mahrText = countedText(cur, count, useMab, "");
+        } else if (type === 'bank') {
+            mahrText = `إِيدَاعٌ بَنْكِيٌّ بِقِيمَةِ ${bigNum(count, false).num} رُوبِيَّةٍ`;
+        } else if (type === 'land') {
+            mahrText = `قِطْعَةُ أَرْضٍ مِسَاحَتُهَا ${bigNum(count, false).num} مِتْرٍ مُرَبَّعٍ`;
+        } else if (type === 'house') {
+            mahrText = useMab ? "بَيْتٌ" : "بَيْتٍ";
+        } else if (type === 'flat') {
+            mahrText = useMab ? "شَقَّةٌ" : "شَقَّةٍ";
+        } else if (type === 'vehicle') {
+            mahrText = useMab ? "سَيَّارَةٌ" : "سَيَّارَةٍ";
         } else if (type === 'inr') {
             if (count === 1) {
-                mahrText = useMab ? "رُوبِيَّةٌ وَاحِدَةٌ" : "رُوبِيَّةٍ وَاحِدَةٍ";
+                mahrText = useMab ? "رُوبِيَّةٌ وَاحِدَةٌ" : "رُوبِيَّةٍ وَاحِدَةٍ";
             } else if (count === 2) {
-                mahrText = useMab ? "رُوبِيَّتَانِ اثْنَتَانِ" : "رُوبِيَّتَيْنِ اثْنَتَيْنِ";
+                mahrText = useMab ? "رُوبِيَّتَانِ اثْنَتَانِ" : "رُوبِيَّتَيْنِ اثْنَتَيْنِ";
             } else {
-                let parsed = convertNumberToArabic(count, useMab);
+                let parsed = bigNum(count, useMab);
                 let lastTwo = count % 100;
-                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "رُوبِيَّاتٍ" : (count >= 100 && lastTwo === 0 ? "رُوبِيَّةٍ" : "رُوبِيَّةً");
+                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "رُوبِيَّاتٍ" : (count >= 100 && lastTwo === 0 ? "رُوبِيَّةٍ" : "رُوبِيَّةً");
                 mahrText = `${parsed.num} ${unitText}`;
             }
         } else if (type === 'mushaf') {
@@ -205,7 +341,7 @@
             } else if (count === 2) {
                 mahrText = "مُصْحَفَيْنِ شَرِيفَيْنِ";
             } else {
-                let parsed = convertNumberToArabic(count, false);
+                let parsed = bigNum(count, false);
                 let lastTwo = count % 100;
                 let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "مَصَاحِفَ شَرِيفَةٍ" : "مُصْحَفًا شَرِيفًا";
                 mahrText = `${parsed.num} ${unitText}`;
@@ -216,14 +352,34 @@
         document.getElementById('result').innerText = finalOutput;
     }
 
+    // സ്വകാര്യ മോഡ്: വാചകം മറച്ചുവെക്കുക
+    function applyPrivacy() {
+        const on = document.getElementById('privacyMode').checked;
+        document.getElementById('result').classList.toggle('private', on);
+    }
+
     function copyText() {
         const text = document.getElementById('result').innerText;
         navigator.clipboard.writeText(text);
         alert("കോപ്പി ചെയ്തു!");
     }
 
+    async function shareText() {
+        const text = document.getElementById('result').innerText;
+        if (navigator.share) {
+            try {
+                await navigator.share({ text: text });
+            } catch (e) {
+                // ഷെയർ റദ്ദാക്കിയാൽ ഒന്നും ചെയ്യേണ്ടതില്ല
+            }
+        } else {
+            copyText();
+        }
+    }
+
     toggleInputs();
     generate();
+    applyPrivacy();
 </script>
 
 </body>
