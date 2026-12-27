@@ -41,11 +41,16 @@
         <label>വലിയിനെ (രക്ഷിതാവ്) തിരഞ്ഞെടുക്കുക:</label>
         <select id="wali" onchange="generate()">
             <option value="بِنْتِي">പിതാവ് (بِنْتِي)</option>
-            <option value="بِنْتَ ابْنِي">പിതാവിന്റെ പിതാവ് (بِنْتَ ابْنِي)</option>
-            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരി (أُخْتِي الشَّقِيقَةَ)</option>
-            <option value="بِنْتَ أَخِي">സഹോദര പുത്രി (بِنْتَ أَخِي)</option>
-            <option value="عَمَّتِي">പിതാവിന്റെ സഹോദരി (عَمَّتِي - വക്കീൽ മുഖേന)</option>
-            <option value="مُوَلِّيَتِي">മറ്റുള്ളവർ/വക്കീൽ (مُوَلِّيَتِي)</option>
+            <option value="بِنْتَ ابْنِي">പിതാമഹൻ (بِنْتَ ابْنِي)</option>
+            <option value="أُخْتِي الشَّقِيقَةَ">സ്വന്തം സഹോദരൻ (أُخْتِي الشَّقِيقَةَ)</option>
+            <option value="أُخْتِي لِأَبِي">ബാപ്പ വഴിയുള്ള സഹോദരൻ (أُخْتِي لِأَبِي)</option>
+            <option value="عَمَّتِي">സഹോദരന്റെ മകൻ (عَمَّتِي)</option>
+            <option value="بِنْتَ أَخِي">പിതൃവ്യൻ (بِنْتَ أَخِي)</option>
+            <option value="بِنْتَ عَمِّي">പിതൃവ്യപുത്രൻ (بِنْتَ عَمِّي)</option>
+            <option value="مُوَلِّيَتِي">ഖാളി / മറ്റുള്ളവർ (مُوَلِّيَتِي)</option>
+            <option value="مُحَكِّمَتِي">മുഹക്കം (തഹ്കീം) (مُحَكِّمَتِي)</option>
+            <option value="بِنْتَ مُوَكِّلِي">വക്കീൽ (പിതാവ് ഏൽപ്പിച്ചത്) (بِنْتَ مُوَكِّلِي)</option>
+            <option value="مُوَلِّيَةَ مُوَكِّلِي">വക്കീൽ (മറ്റു വലിയ്യ് ഏൽപ്പിച്ചത്) (مُوَلِّيَةَ مُوَكِّلِي)</option>
         </select>
     </div>
 
@@ -68,7 +73,8 @@
             <option value="house">വീട് (بيت)</option>
             <option value="flat">ഫ്ലാറ്റ് (شقة)</option>
             <option value="vehicle">വാഹനം (سيارة)</option>
-            <option value="mushaf">മുസ്ഹഫ് (مصحف الشريف)</option>
+            <option value="share">ഓഹരി (ഭൂമി, വീട്, ബിസിനസ്സ് ...)</option>
+            <option value="mushaf">മുസ്ഹഫ് (المصحف الشريف)</option>
             <option value="madhkoor">സദസ്സിൽ പരാമർശിക്കപ്പെട്ടത് (بِالْمَهْرِ الْمَذْكُورِ)</option>
             <option value="custom">മറ്റുള്ളവ (കസ്റ്റം ഐറ്റം)</option>
         </select>
@@ -101,6 +107,39 @@
         </select>
     </div>
 
+    <!-- ഓഹരി -->
+    <div class="hidden" id="shareGroup">
+        <div class="form-group">
+            <label>ഓഹരി എത്ര:</label>
+            <select id="sharePart" onchange="toggleInputs(); generate();">
+                <option value="نِصْفِ">പകുതി (نصف)</option>
+                <option value="ثُلُثِ">മൂന്നിലൊന്ന് (ثلث)</option>
+                <option value="رُبُعِ">നാലിലൊന്ന് (ربع)</option>
+                <option value="خُمُسِ">അഞ്ചിലൊന്ന് (خمس)</option>
+                <option value="سُدُسِ">ആറിലൊന്ന് (سدس)</option>
+                <option value="ثُمُنِ">എട്ടിലൊന്ന് (ثمن)</option>
+                <option value="عُشُرِ">പത്തിലൊന്ന് (عشر)</option>
+                <option value="percent">ശതമാനം (%)</option>
+            </select>
+        </div>
+        <div class="form-group hidden" id="percentGroup">
+            <label>ശതമാനം (1-100):</label>
+            <input type="number" id="sharePercent" value="25" min="1" max="100" oninput="generate()">
+        </div>
+        <div class="form-group">
+            <label>എന്തിലെ ഓഹരി:</label>
+            <select id="shareItem" onchange="generate()">
+                <option value="الْأَرْضِ الْمَعْلُومَةِ">ഭൂമി</option>
+                <option value="الْبَيْتِ الْمَعْلُومِ">വീട്</option>
+                <option value="الشَّقَّةِ الْمَعْلُومَةِ">ഫ്ലാറ്റ്</option>
+                <option value="الْبِنَايَةِ الْمَعْلُومَةِ">കെട്ടിടം</option>
+                <option value="التِّجَارَةِ الْمَعْلُومَةِ">ബിസിനസ്സ്</option>
+                <option value="الشَّرِكَةِ الْمَعْلُومَةِ">കമ്പനി</option>
+                <option value="السَّيَّارَةِ الْمَعْلُومَةِ">വാഹനം</option>
+            </select>
+        </div>
+    </div>
+
     <!-- കസ്റ്റം വസ്‌തു ടൈപ്പ് ചെയ്യാനുള്ള ബോക്സ് -->
     <div class="form-group hidden" id="customGroup">
         <label>മഹർ വസ്തു (അറബിയിൽ ടൈപ്പ് ചെയ്യുക):</label>
@@ -127,100 +166,103 @@
 </div>
 
 <script>
-    const ones_marfoo = ["", "وَاحِدٌ", "اثْنَانِ", "ثَلَاثَةٌ", "أَرْبَعَةٌ", "خَمْسَةٌ", "سِتَّةٌ", "سَبْعَةٌ", "ثَمَانِيَةٌ", "تِسْعَةٌ"];
-    const ones_majroor = ["", "وَاحِدٍ", "اثْنَيْنِ", "ثَلَاثَةِ", "أَرْبَعَةِ", "خَمْسَةِ", "سِتَّةِ", "سَبْعَةِ", "ثَمَانِيَةِ", "تِسْعَةِ"];
-    const tens_marfoo = ["", "عَشَرَةٌ", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
-    const tens_majroor = ["", "عَشَرَةِ", "عِشْرِينَ", "ثَلَاثِينَ", "أَرْبَعِينَ", "خَمْسِينَ", "سِتِّينَ", "سَبْعِينَ", "ثَمَانِينَ", "تِسْعِينَ"];
+    // ===== അറബി സംഖ്യാ വ്യാകരണം =====
+    // c: 'r' = റഫ്അ്, 'j' = ജർറ് ; fem = എണ്ണുന്ന വസ്തു സ്ത്രീലിംഗം ; cons = തൊട്ടുപിന്നിൽ വസ്തുവിന്റെ പേര് (ഇളാഫത്ത്)
+    const M3 = ["","","","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة","عَشَرَة"];
+    const F3 = ["","","","ثَلَاث","أَرْبَع","خَمْس","سِتّ","سَبْع","ثَمَان","تِسْع","عَشْر"];
+    const H = ["","","","ثَلَاث","أَرْبَع","خَمْس","سِتّ","سَبْع","ثَمَان","تِسْع"];
+    const TR = ["","","عِشْرُونَ","ثَلَاثُونَ","أَرْبَعُونَ","خَمْسُونَ","سِتُّونَ","سَبْعُونَ","ثَمَانُونَ","تِسْعُونَ"];
+    const TJ = ["","","عِشْرِينَ","ثَلَاثِينَ","أَرْبَعِينَ","خَمْسِينَ","سِتِّينَ","سَبْعِينَ","ثَمَانِينَ","تِسْعِينَ"];
 
-    // കറൻസികളുടെയും യൂണിറ്റുകളുടെയും രൂപങ്ങൾ
-    const diamondUnits = {
-        carat: { one_m: "قِيرَاطٌ وَاحِدٌ", one_g: "قِيرَاطٍ وَاحِدٍ", two_m: "قِيرَاطَانِ اثْنَانِ", two_g: "قِيرَاطَيْنِ اثْنَيْنِ", plural: "قَرَارِيطَ", acc: "قِيرَاطًا", sing_g: "قِيرَاطٍ" },
-        gram:   { one_m: "جِرَامٌ وَاحِدٌ",   one_g: "جِرَامٍ وَاحِدٍ",   two_m: "جِرَامَانِ اثْنَانِ",   two_g: "جِرَامَيْنِ اثْنَيْنِ",   plural: "جِرَامَاتٍ", acc: "جِرَامًا", sing_g: "جِرَامٍ" }
-    };
-
-    const currencyUnits = {
-        aed: { one_m: "دِرْهَمٌ وَاحِدٌ", one_g: "دِرْهَمٍ وَاحِدٍ", two_m: "دِرْهَمَانِ اثْنَانِ", two_g: "دِرْهَمَيْنِ اثْنَيْنِ", plural: "دَرَاهِمَ", acc: "دِرْهَمًا", sing_g: "دِرْهَمٍ" },
-        sar: { one_m: "رِيَالٌ وَاحِدٌ", one_g: "رِيَالٍ وَاحِدٍ", two_m: "رِيَالَانِ اثْنَانِ", two_g: "رِيَالَيْنِ اثْنَيْنِ", plural: "رِيَالَاتٍ", acc: "رِيَالًا", sing_g: "رِيَالٍ" },
-        kwd: { one_m: "دِينَارٌ وَاحِدٌ", one_g: "دِينَارٍ وَاحِدٍ", two_m: "دِينَارَانِ اثْنَانِ", two_g: "دِينَارَيْنِ اثْنَيْنِ", plural: "دَنَانِيرَ", acc: "دِينَارًا", sing_g: "دِينَارٍ" },
-        usd: { one_m: "دُولَارٌ وَاحِدٌ", one_g: "دُولَارٍ وَاحِدٍ", two_m: "دُولَارَانِ اثْنَانِ", two_g: "دُولَارَيْنِ اثْنَيْنِ", plural: "دُولَارَاتٍ", acc: "دُولَارًا", sing_g: "دُولَارٍ" }
-    };
-
-    // ഒരു വസ്തുവിന് (ഉദാ: ദിർഹം) അളവ് അനുസരിച്ചുള്ള വാചകം
-    function countedText(u, count, useMab, suffix) {
-        if (count === 1) return (useMab ? u.one_m : u.one_g) + suffix;
-        if (count === 2) return (useMab ? u.two_m : u.two_g) + suffix;
-        const parsed = bigNum(count, useMab).num;
-        const lastTwo = count % 100;
-        const unit = (lastTwo >= 3 && lastTwo <= 10) ? u.plural : (count >= 100 && lastTwo === 0 ? u.sing_g : u.acc);
-        return `${parsed} ${unit}${suffix}`;
-    }
-
-    function convertUnder100(n, isMab) {
-        if (n === 0) return "";
-        if (n <= 9) return isMab ? ones_marfoo[n] : ones_majroor[n];
-        if (n === 10) return isMab ? "عَشَرَةٌ" : "عَشَرَةِ";
-        if (n === 11) return "أَحَدَ عَشَرَ";
-        if (n === 12) return isMab ? "اثْنَا عَشَرَ" : "اثْنَيْ عَشَرَ";
-        if (n < 20) return ones_marfoo[n % 10].replace('ٌ', 'َ') + " عَشَرَ";
-        if (n % 10 === 0) return isMab ? tens_marfoo[n / 10] : tens_majroor[n / 10];
-
-        let unit = isMab ? ones_marfoo[n % 10] : ones_majroor[n % 10];
-        let ten = isMab ? tens_marfoo[Math.floor(n / 10)] : tens_majroor[Math.floor(n / 10)];
-        return unit + " وَ" + ten;
-    }
-
-    function convertNumberToArabic(n, isMab) {
-        if (n === 1) return { num: "وَاحِدٌ" };
-        if (n === 2) return { num: "اثْنَانِ" };
-
-        let result = "";
-        if (n >= 100) {
-            let h = Math.floor(n / 100);
-            let rem = n % 100;
-            if (h === 1) result = isMab ? "مِائَةٌ" : "مِائَةِ";
-            else if (h === 2) result = isMab ? "مِائَتَانِ" : "مِائَتَيْنِ";
-            else result = (isMab ? ones_marfoo[h] : ones_majroor[h]).replace('ٌ','ُ').replace('ِ','ُ') + "مِائَةٍ";
-
-            if (rem > 0) {
-                result += " وَ" + convertUnder100(rem, isMab);
-            }
-            return { num: result };
+    function under100(n, c, fem, cons) {
+        const r = c === 'r';
+        if (n === 1) return fem ? "إِحْدَى" : (r ? "وَاحِدٌ" : "وَاحِدٍ");
+        if (n === 2) return fem ? (r ? "اثْنَتَانِ" : "اثْنَتَيْنِ") : (r ? "اثْنَانِ" : "اثْنَيْنِ");
+        if (n <= 10) {
+            if (fem && n === 8) return cons ? "ثَمَانِي" : "ثَمَانٍ";
+            return (fem ? F3 : M3)[n] + (cons ? (r ? "ُ" : "ِ") : (r ? "ٌ" : "ٍ"));
         }
-
-        return { num: convertUnder100(n, isMab) };
+        if (n === 11) return fem ? "إِحْدَى عَشْرَةَ" : "أَحَدَ عَشَرَ";
+        if (n === 12) return fem ? (r ? "اثْنَتَا عَشْرَةَ" : "اثْنَتَيْ عَشْرَةَ") : (r ? "اثْنَا عَشَرَ" : "اثْنَيْ عَشَرَ");
+        if (n < 20) {
+            if (fem) return (n === 18 ? "ثَمَانِيَ" : F3[n - 10] + "َ") + " عَشْرَةَ";
+            return M3[n - 10] + "َ عَشَرَ";
+        }
+        const ten = (r ? TR : TJ)[Math.floor(n / 10)];
+        return n % 10 ? under100(n % 10, c, fem, false) + " وَ" + ten : ten;
     }
 
-    // ആയിരവും ലക്ഷവും കോടിയും ഉൾപ്പെടെ വലിയ സംഖ്യകൾ (കോടി = 10 مليون)
-    function bigNum(n, isMab) {
-        if (n < 1000) return convertNumberToArabic(n, isMab);
+    function hundreds(h, c, cons) {
+        const r = c === 'r';
+        if (h === 1) return "مِائَة" + (cons ? (r ? "ُ" : "ِ") : (r ? "ٌ" : "ٍ"));
+        if (h === 2) return cons ? (r ? "مِائَتَا" : "مِائَتَيْ") : (r ? "مِائَتَانِ" : "مِائَتَيْنِ");
+        const stem = H[h] + (h === 8 ? "ِ" : (r ? "ُ" : "ِ"));
+        return stem + "مِائَة" + (cons ? "ِ" : "ٍ");
+    }
 
+    // ആയിരം (أَلْف), ദശലക്ഷം (مِلْيُون)
+    function scalePart(q, stem, plural, c, cons) {
+        const r = c === 'r';
+        const end = cons ? (r ? "ُ" : "ِ") : (r ? "ٌ" : "ٍ");
+        if (q === 1) return stem + end;
+        if (q === 2) return stem + (cons ? (r ? "َا" : "َيْ") : (r ? "َانِ" : "َيْنِ"));
+        const lt = q % 100;
+        if (lt >= 3 && lt <= 10) {
+            const pl = plural + (cons ? "ِ" : (plural === "مَلَايِين" ? "َ" : "ٍ"));
+            return compose(q, c, false, true) + " " + pl;
+        }
+        if (lt >= 11) return compose(q, c, false, false) + " " + stem + (cons ? "َ" : "ًا");
+        return compose(q, c, false, lt === 0) + " " + stem + (cons ? "ِ" : "ٍ");
+    }
+
+    function compose(n, c, fem, cons) {
         const millions = Math.floor(n / 1000000);
         const thousands = Math.floor((n % 1000000) / 1000);
         const rest = n % 1000;
         const parts = [];
-
-        if (millions > 0) parts.push(millionPart(millions, isMab));
-        if (thousands > 0) parts.push(thousandPart(thousands, isMab));
-        if (rest > 0) parts.push(convertNumberToArabic(rest, isMab).num);
-
-        return { num: parts.join(" وَ") };
+        if (millions) parts.push(scalePart(millions, "مِلْيُون", "مَلَايِين", c, cons && !thousands && !rest));
+        if (thousands) parts.push(scalePart(thousands, "أَلْف", "آلَاف", c, cons && !rest));
+        const h = Math.floor(rest / 100), t = rest % 100;
+        if (h) parts.push(hundreds(h, c, cons && !t));
+        if (t) parts.push(under100(t, c, fem, cons));
+        return parts.join(" وَ");
     }
 
-    function millionPart(m, isMab) {
-        if (m === 1) return isMab ? "مِلْيُونٌ" : "مِلْيُونٍ";
-        if (m === 2) return isMab ? "مِلْيُونَانِ" : "مِلْيُونَيْنِ";
-        const base = bigNum(m, isMab).num;
-        if (m <= 10) return base + " " + (isMab ? "مَلَايِينُ" : "مَلَايِينَ");
-        return base + " مِلْيُونًا";
+    function unit(one_m, one_g, two_m, two_g, plural, acc, sing_g, fem) {
+        return { one_m, one_g, two_m, two_g, plural, acc, sing_g, fem: !!fem };
+    }
+    const gram = unit("جِرَامٌ وَاحِدٌ","جِرَامٍ وَاحِدٍ","جِرَامَانِ اثْنَانِ","جِرَامَيْنِ اثْنَيْنِ","جِرَامَاتٍ","جِرَامًا","جِرَامٍ");
+    const diamondUnits = {
+        carat: unit("قِيرَاطٌ وَاحِدٌ","قِيرَاطٍ وَاحِدٍ","قِيرَاطَانِ اثْنَانِ","قِيرَاطَيْنِ اثْنَيْنِ","قَرَارِيطَ","قِيرَاطًا","قِيرَاطٍ"),
+        gram: gram
+    };
+    const rupee = unit("رُوبِيَّةٌ وَاحِدَةٌ","رُوبِيَّةٍ وَاحِدَةٍ","رُوبِيَّتَانِ اثْنَتَانِ","رُوبِيَّتَيْنِ اثْنَتَيْنِ","رُوبِيَّاتٍ","رُوبِيَّةً","رُوبِيَّةٍ", true);
+    const currencyUnits = {
+        aed: unit("دِرْهَمٌ وَاحِدٌ","دِرْهَمٍ وَاحِدٍ","دِرْهَمَانِ اثْنَانِ","دِرْهَمَيْنِ اثْنَيْنِ","دَرَاهِمَ","دِرْهَمًا","دِرْهَمٍ"),
+        sar: unit("رِيَالٌ وَاحِدٌ","رِيَالٍ وَاحِدٍ","رِيَالَانِ اثْنَانِ","رِيَالَيْنِ اثْنَيْنِ","رِيَالَاتٍ","رِيَالًا","رِيَالٍ"),
+        kwd: unit("دِينَارٌ وَاحِدٌ","دِينَارٍ وَاحِدٍ","دِينَارَانِ اثْنَانِ","دِينَارَيْنِ اثْنَيْنِ","دَنَانِيرَ","دِينَارًا","دِينَارٍ"),
+        usd: unit("دُولَارٌ وَاحِدٌ","دُولَارٍ وَاحِدٍ","دُولَارَانِ اثْنَانِ","دُولَارَيْنِ اثْنَيْنِ","دُولَارَاتٍ","دُولَارًا","دُولَارٍ")
+    };
+    const mushaf = unit("مُصْحَفٌ شَرِيفٌ","مُصْحَفٍ شَرِيفٍ","مُصْحَفَانِ شَرِيفَانِ","مُصْحَفَيْنِ شَرِيفَيْنِ","مَصَاحِفَ شَرِيفَةٍ","مُصْحَفًا شَرِيفًا","مُصْحَفٍ شَرِيفٍ");
+    const metre = unit("مِتْرٌ مُرَبَّعٌ وَاحِدٌ","مِتْرٍ مُرَبَّعٍ وَاحِدٍ","مِتْرَانِ مُرَبَّعَانِ","مِتْرَيْنِ مُرَبَّعَيْنِ","أَمْتَارٍ مُرَبَّعَةٍ","مِتْرًا مُرَبَّعًا","مِتْرٍ مُرَبَّعٍ");
+
+    function countedText(u, n, useMab, suffix) {
+        if (n < 1) return ".........";
+        const c = useMab ? 'r' : 'j';
+        const two = useMab ? u.two_m : u.two_g;
+        if (n === 1) return (useMab ? u.one_m : u.one_g) + suffix;
+        if (n === 2) return two + suffix;
+        const lt = n % 100;
+        if (n >= 100 && (lt === 1 || lt === 2)) {
+            const last = (lt === 1 ? (useMab ? u.one_m : u.one_g) : two).split(" ")[0];
+            return `${compose(n - lt, c, u.fem, true)} ${u.sing_g} وَ${last}${suffix}`;
+        }
+        if (lt >= 3 && lt <= 10) return `${compose(n, c, u.fem, true)} ${u.plural}${suffix}`;
+        if (lt === 0) return `${compose(n, c, u.fem, true)} ${u.sing_g}${suffix}`;
+        return `${compose(n, c, u.fem, false)} ${u.acc}${suffix}`;
     }
 
-    function thousandPart(t, isMab) {
-        if (t === 1) return isMab ? "أَلْفٌ" : "أَلْفٍ";
-        if (t === 2) return isMab ? "أَلْفَانِ" : "أَلْفَيْنِ";
-        const base = bigNum(t, isMab).num;
-        if (t <= 10) return base + " " + (isMab ? "آلَافٌ" : "آلَافٍ");
-        return base + " أَلْفًا";
-    }
+    const noMablagh = ['custom','bank','land','house','flat','vehicle','mushaf','share'];
 
     function toggleInputs() {
         const type = document.getElementById('mahrType').value;
@@ -232,7 +274,7 @@
         const countLabel = document.getElementById('countLabel');
 
         // അളവ് ആവശ്യമില്ലാത്ത തരങ്ങൾ
-        const noCount = ['house', 'flat', 'vehicle'];
+        const noCount = ['house', 'flat', 'vehicle', 'share'];
 
         if (type === 'custom') {
             countGroup.classList.add('hidden');
@@ -256,6 +298,11 @@
         else if (type === 'bank') countLabel.textContent = 'തുക (രൂപ):';
         else if (type === 'pavan') countLabel.textContent = 'പവന്റെ എണ്ണം:';
         else countLabel.textContent = 'മഹറിന്റെ അളവ്/തുക:';
+
+        if (noMablagh.includes(type)) mablaghuGroup.classList.add('hidden');
+
+        document.getElementById('shareGroup').classList.toggle('hidden', type !== 'share');
+        document.getElementById('percentGroup').classList.toggle('hidden', document.getElementById('sharePart').value !== 'percent');
 
         diamondUnitGroup.classList.toggle('hidden', type !== 'diamond');
         currencyGroup.classList.toggle('hidden', type !== 'currency');
@@ -288,64 +335,42 @@
         let prefix = useMab ? "بِمَهْرٍ مَبْلَغُهُ " : "بِمَهْرِ ";
         let mahrText = "";
 
+        // തുകയല്ലാത്ത വസ്തുക്കൾക്ക് 'مَبْلَغُهُ' ചേരില്ല
+        if (noMablagh.includes(type)) prefix = "بِمَهْرِ ";
+
         if (type === 'custom') {
-            prefix = "بِمَهْرِ ";
             mahrText = customText || ".........";
         } else if (type === 'gold' || type === 'silver') {
-            let metal = (type === 'gold') ? "الذَّهَبِ" : "الْفِضَّةِ";
-            if (count === 1) {
-                mahrText = useMab ? `جِرَامٌ وَاحِدٌ مِنَ ${metal}` : `جِرَامٍ وَاحِدٍ مِنَ ${metal}`;
-            } else if (count === 2) {
-                mahrText = useMab ? `جِرَامَانِ اثْنَانِ مِنَ ${metal}` : `جِرَامَيْنِ اثْنَيْنِ مِنَ ${metal}`;
-            } else {
-                let parsed = bigNum(count, useMab);
-                let lastTwo = count % 100;
-                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "جِرَامَاتٍ" : (count >= 100 && lastTwo === 0 ? "جِرَامٍ" : "جِرَامًا");
-                mahrText = `${parsed.num} ${unitText} مِنَ ${metal}`;
-            }
+            mahrText = countedText(gram, count, useMab, type === 'gold' ? " مِنَ الذَّهَبِ" : " مِنَ الْفِضَّةِ");
         } else if (type === 'pavan') {
-            // 1 പവൻ = 8 ഗ്രാം
-            mahrText = countedText(diamondUnits.gram, count * 8, useMab, " مِنَ الذَّهَبِ");
+            mahrText = countedText(gram, count * 8, useMab, " مِنَ الذَّهَبِ");
         } else if (type === 'diamond') {
-            const unitKey = document.getElementById('diamondUnit').value;
-            const u = diamondUnits[unitKey] || diamondUnits.carat;
+            const u = diamondUnits[document.getElementById('diamondUnit').value] || diamondUnits.carat;
             mahrText = countedText(u, count, useMab, " مِنَ الْأَلْمَاسِ");
         } else if (type === 'currency') {
             const cur = currencyUnits[document.getElementById('currencyType').value] || currencyUnits.aed;
             mahrText = countedText(cur, count, useMab, "");
-        } else if (type === 'bank') {
-            mahrText = `إِيدَاعٌ بَنْكِيٌّ بِقِيمَةِ ${bigNum(count, false).num} رُوبِيَّةٍ`;
-        } else if (type === 'land') {
-            mahrText = `قِطْعَةُ أَرْضٍ مِسَاحَتُهَا ${bigNum(count, false).num} مِتْرٍ مُرَبَّعٍ`;
-        } else if (type === 'house') {
-            mahrText = useMab ? "بَيْتٌ" : "بَيْتٍ";
-        } else if (type === 'flat') {
-            mahrText = useMab ? "شَقَّةٌ" : "شَقَّةٍ";
-        } else if (type === 'vehicle') {
-            mahrText = useMab ? "سَيَّارَةٌ" : "سَيَّارَةٍ";
         } else if (type === 'inr') {
-            if (count === 1) {
-                mahrText = useMab ? "رُوبِيَّةٌ وَاحِدَةٌ" : "رُوبِيَّةٍ وَاحِدَةٍ";
-            } else if (count === 2) {
-                mahrText = useMab ? "رُوبِيَّتَانِ اثْنَتَانِ" : "رُوبِيَّتَيْنِ اثْنَتَيْنِ";
-            } else {
-                let parsed = bigNum(count, useMab);
-                let lastTwo = count % 100;
-                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "رُوبِيَّاتٍ" : (count >= 100 && lastTwo === 0 ? "رُوبِيَّةٍ" : "رُوبِيَّةً");
-                mahrText = `${parsed.num} ${unitText}`;
+            mahrText = countedText(rupee, count, useMab, "");
+        } else if (type === 'bank') {
+            mahrText = `إِيدَاعٍ بَنْكِيٍّ بِقِيمَةِ ${countedText(rupee, count, false, "")}`;
+        } else if (type === 'land') {
+            mahrText = `قِطْعَةِ أَرْضٍ مِسَاحَتُهَا ${countedText(metre, count, true, "")}`;
+        } else if (type === 'house') {
+            mahrText = "بَيْتٍ";
+        } else if (type === 'flat') {
+            mahrText = "شَقَّةٍ";
+        } else if (type === 'vehicle') {
+            mahrText = "سَيَّارَةٍ";
+        } else if (type === 'share') {
+            let part = document.getElementById('sharePart').value;
+            if (part === 'percent') {
+                const p = parseInt(document.getElementById('sharePercent').value) || 0;
+                part = (p >= 1 && p <= 100) ? `${compose(p, 'j', false, false)} بِالْمِائَةِ مِنَ` : ".........";
             }
+            mahrText = `${part} ${document.getElementById('shareItem').value}`;
         } else if (type === 'mushaf') {
-            prefix = "بِمَهْرِ ";
-            if (count === 1) {
-                mahrText = "مُصْحَفٍ شَرِيفٍ";
-            } else if (count === 2) {
-                mahrText = "مُصْحَفَيْنِ شَرِيفَيْنِ";
-            } else {
-                let parsed = bigNum(count, false);
-                let lastTwo = count % 100;
-                let unitText = (lastTwo >= 3 && lastTwo <= 10) ? "مَصَاحِفَ شَرِيفَةٍ" : "مُصْحَفًا شَرِيفًا";
-                mahrText = `${parsed.num} ${unitText}`;
-            }
+            mahrText = countedText(mushaf, count, false, "");
         }
 
         let finalOutput = `${mainOpening}${prefix}${mahrText}.`;
